@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ============================================================================
+  PLACEHOLDER - replace this file before building
+  ============================================================================
+
+  This project uses Message.xsd, the message envelope schema defined by
+  IEC 61968-100:2021. The schema is part of the IEC standard and is NOT
+  redistributed in this repository for copyright reasons.
+
+  How to get it
+    1. Obtain IEC 61968-100:2021 (and its machine-readable files) from the
+       IEC webstore: https://webstore.iec.ch
+    2. Save the standard's Message.xsd here with this exact file name:
+           src/main/resources/wsdl/Message.xsd
+    3. Add ONE project-specific line right after its <xs:annotation> block,
+       so the CIM profile of this project is imported:
+
+         <xs:import namespace="http://www.desktop-t0gj93f.net/2024/cim"
+                    schemaLocation="SetVariables.ea.xsd"/>
+
+       (Only this import line belongs to this project; everything else in
+        Message.xsd comes from the standard.)
+
+  The Maven build (cxf-codegen-plugin, wsdl2java) reads this file through
+  ServiceGenericMessageWsdlTemplate.wsdl, so the build fails until the real
+  schema is in place.
+
+  ============================================================================
+  Illustrative outline only (simplified, not the normative IEC file)
+  ============================================================================
+  Message.xsd defines the request/response envelope used by every operation.
+  A request handled by this project's servers looks like:
+
+  <CreateRequestMessage xmlns="(IEC message schema namespace)">
+    <Header>
+      <Verb>create</Verb>
+      <Noun>...</Noun>                 e.g. SetVariablesRequest / TransactionEventRequest
+      <Timestamp>...</Timestamp>
+      <MessageID>...</MessageID>
+      <CorrelationID>...</CorrelationID>
+    </Header>
+    <Payload>
+      <rdf:RDF ...> CIM objects defined in SetVariables.ea.xsd </rdf:RDF>
+    </Payload>
+  </CreateRequestMessage>
+
+  and the server answers with a CreateResponseMessage
+  (Header with Verb "reply", Reply, Payload).
+-->

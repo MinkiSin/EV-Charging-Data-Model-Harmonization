@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ============================================================================
+  PLACEHOLDER - replace this file before building
+  ============================================================================
+
+  This project uses the generic WSDL template defined by IEC 61968-100:2021
+  ("Application integration at electric utilities - Implementation profiles
+  for application integration"). The template is part of the IEC standard and
+  is NOT redistributed in this repository for copyright reasons.
+
+  How to get it
+    1. Obtain IEC 61968-100:2021 (and its machine-readable files) from the
+       IEC webstore: https://webstore.iec.ch
+    2. Take the generic WSDL template from the standard's files and save it
+       here with this exact file name:
+           src/main/resources/wsdl/ServiceGenericMessageWsdlTemplate.wsdl
+    3. Fill in the template variables as the standard describes. For this
+       project the schema path is the same folder (Message.xsd sits next to
+       this file) and the SOAP address may be any value, because the server
+       publishes its own address at runtime.
+
+  The Maven build (cxf-codegen-plugin, wsdl2java) reads this file, so the
+  build fails until the real template is in place.
+
+  ============================================================================
+  Illustrative outline only (simplified, not the normative IEC file)
+  ============================================================================
+  The template is a document/literal SOAP 1.1 WSDL with one operation,
+  "Create", whose request and response are the CreateRequestMessage and
+  CreateResponseMessage elements of Message.xsd. Its overall shape is:
+
+  <wsdl:definitions name="..." targetNamespace="(IEC generic WSDL namespace)"
+                    xmlns:msg="(IEC message schema namespace)" ...>
+    <wsdl:types>
+      ... imports Message.xsd ...
+    </wsdl:types>
+
+    <wsdl:message name="CreateRequestMessage">  part -> msg:CreateRequestMessage
+    <wsdl:message name="CreateResponseMessage"> part -> msg:CreateResponseMessage
+    <wsdl:message name="FaultMessage">          part -> msg:FaultMessage
+
+    <wsdl:portType name="...">
+      <wsdl:operation name="Create">  input / output / fault  </wsdl:operation>
+    </wsdl:portType>
+
+    <wsdl:binding ...>  soap:binding style="document", body use="literal"  </wsdl:binding>
+
+    <wsdl:service ...>
+      <wsdl:port ...> <soap:address location="(your endpoint URL)"/> </wsdl:port>
+    </wsdl:service>
+  </wsdl:definitions>
+
+  In this project the published endpoints are:
+    cxf-EV-server          : http://<host>:8080/soap/api/setvariables
+    cxf-server-transaction : http://<host>:8081/soap/api/transactionEvent
+-->

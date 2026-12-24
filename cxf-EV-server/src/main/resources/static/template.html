@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EV Service List</title>
+  <style>
+    /* ===== Design Tokens ===== */
+    :root{
+      --bg:#fafafa;
+      --panel:#ffffff;
+      --text:#0f172a;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --primary:#4f46e5;
+      --primary-weak:#eef2ff;
+      --info:#0ea5e9;
+      --success:#16a34a;
+      --warning:#f59e0b;
+      --danger:#ef4444;
+      --chip:#f1f5f9;
+      --shadow:0 1px 2px rgba(16,24,40,.08), 0 8px 24px rgba(16,24,40,.06);
+      --radius:14px;
+    }
+
+    /* ===== Base ===== */
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font:14px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Apple SD Gothic Neo,Noto Sans KR,Helvetica,Arial,sans-serif;
+      color:var(--text);
+      background:var(--bg);
+    }
+    a{color:inherit;text-decoration:none}
+    .container{
+        width: 100%;
+      max-width:100%;
+      margin:0 auto;
+      padding:20px 24px 64px;
+    }
+
+    /* ===== Top App Bar ===== */
+    .appbar{
+      position:sticky;top:0;z-index:10;
+      backdrop-filter:saturate(1.1) blur(6px);
+      background:rgba(250,250,250,.66);
+      border-bottom:1px solid var(--line);
+    }
+    .appbar-inner{
+      max-width:90%;margin:0 auto;padding:10px 24px;display:flex;gap:12px;align-items:center;justify-content:space-between;
+    }
+    .crumbs{font-size:13px;color:var(--muted)}
+    .crumbs a{color:var(--muted)}
+    .actions{display:flex;gap:8px;align-items:center}
+    .icon-btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      height:34px;width:34px;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:var(--shadow);
+    }
+    .primary-btn{
+      padding:8px 12px;border-radius:10px;background:var(--primary);color:#fff;border:0;box-shadow:var(--shadow);font-weight:600;
+    }
+
+    /* ===== Title Card ===== */
+    .title-card{
+      background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+      padding:20px 20px 8px;box-shadow:var(--shadow);margin-top:16px;
+    }
+    .title-row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    h1{font-size:22px;margin:0}
+    .tagline{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .pill{
+      display:inline-flex;align-items:center;gap:6px;
+      padding:6px 10px;border-radius:999px;background:var(--chip);color:#111827;border:1px solid var(--line);
+      font-size:12px;
+    }
+    .pill.primary{background:var(--primary-weak);border-color:#c7d2fe;color:#3730a3}
+    .note{font-size:12px;color:var(--muted)}
+
+    /* ===== Contact Bar ===== */
+    .contact-bar{
+    margin-top:14px;
+    display:flex;gap:10px;flex-wrap:wrap;
+    border:1px dashed var(--line);
+    background:#fff; padding:10px 12px; border-radius:12px;
+    }
+    .contact-item{
+    display:flex; align-items:center; gap:8px;
+    padding:8px 12px; border:1px solid var(--line);
+    background:var(--panel); border-radius:999px; box-shadow:var(--shadow);
+    font-size:13px; color:#0f172a;
+    }
+    .contact-item .ico{font-size:16px; line-height:1}
+    .contact-item a{color:inherit; text-decoration:none}
+    .contact-item a:hover{text-decoration:underline}
+    .select, .input, .ghost{
+      height:36px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:0 12px;
+    }
+    .ghost{background:transparent}
+
+
+    /* ===== Table ===== */
+    .panel{
+      background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    table{width:100%;border-collapse:separate;border-spacing:0}
+    thead th{
+      text-align:left;font-size:18px;color:var(--muted);font-weight:600;background:#fcfcff;
+      border-bottom:1px solid var(--line);padding:12px 14px;white-space:nowrap;
+    }
+    tbody td{
+        text-align:left;font-size:17px;color:var(--muted);font-weight:700;background:#fff;
+      padding:14px;border-bottom:1px solid var(--line);vertical-align:middle;background:#fff;
+    }
+    tbody tr:hover td{background:#fbfbff}
+    .col-name{display:flex;align-items:center;gap:10px}
+    .avatar{
+      width:28px;height:28px;border-radius:50%;background:#ddd;display:inline-block;flex:0 0 28px;
+    }
+    .meta{color:var(--muted);font-size:18px}
+    .rank{font-weight:600}
+    .kebab{text-align:right}
+    .badge-soft{
+      padding:4px 8px;border-radius:999px;border:1px solid var(--line);background:var(--chip);font-size:17px;color:#0f172a;
+    }
+    .badge-soft.warn{background:#fff7ed;border-color:#fed7aa;color:#9a3412}
+    .badge-soft.good{background:#ecfeff;border-color:#bae6fd;color:#075985}
+    .pct{font-weight:700}
+    .pct.good{color:var(--success)}
+    .pct.mid{color:#2563eb}
+    .pct.low{color:var(--warning)}
+    .date{white-space:nowrap;color:var(--muted)}
+    .danger{color:var(--danger);font-weight:600}
+
+    /* ===== Pagination ===== */
+    .pagination{display:flex;justify-content:center;gap:6px;padding:14px}
+    .page{
+      height:34px;min-width:34px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);
+      display:inline-flex;align-items:center;justify-content:center;
+    }
+    .page.active{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:700}
+
+    /* ===== Responsive ===== */
+    @media (max-width: 960px){
+      .hide-md{display:none}
+      .input{min-width:160px}
+      thead .hide-md, tbody .hide-md{display:none}
+    }
+  </style>
+</head>
+<body>
+  <!-- 상단 앱바 -->
+  <header class="appbar">
+    <div class="appbar-inner">
+      <div class="crumbs">EV Server &rsaquo; SOAP &rsaquo; Services &rsaquo; Services List</div>
+      <div class="actions">
+        <button class="icon-btn" title="알림">🔔</button>
+        <button class="icon-btn" title="설정">⚙️</button>
+        <button class="primary-btn">Modify</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 타이틀 + 태그들 -->
+    <section class="title-card">
+      <div class="title-row">
+        <h1>EV SOAP Services <span style="color:#6b7280">[NGN]</span></h1>
+        <button class="ghost">Conf.</button>
+      </div>
+    <!-- 팀 연락처 바 -->
+    <div class="contact-bar" role="group" aria-label="개발 팀 연락처">
+        <span class="contact-item">
+            <span class="ico">👥</span>
+            <strong>CSMS Team</strong>&nbsp;Platform / API
+        </span>
+
+        <span class="contact-item">
+            <span class="ico">🌐</span>
+            <a href="https://sejong.ac.kr" target="_blank" rel="noopener">Visit Sejong Univ.</a>
+        </span>
+
+        <!-- 선택: 깃허브/슬랙/운영 채널 등 필요 항목 자유롭게 추가 -->
+        <span class="contact-item">
+            <span class="ico">💬</span>
+            <a href="https://github.com/Leejaehoya/csms-nextjs.git" target="_blank" rel="noopener">#csms-nextjs</a>
+        </span>
+    </div>
+
+</section>
+
+    <!-- 테이블 -->
+    <section class="panel" style="margin-top:16px;">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:36px;"><input type="checkbox" aria-label="전체 선택"></th>
+              <th class="hide-md">Service Name</th>
+            <th>PortName</th>
+            <th class="hide-md">WSDL</th>
+            <th class="hide-md">Endpoint Address</th>
+            <th>Target Namespace</th>
+          </tr>
+        </thead>
+        <tbody id="applicants-body"></tbody>
+      </table>
+      <!--JS Script-->
+      <script src="/applicants.js"></script>
+
+      <!-- 페이지네이션 -->
+      <div class="pagination">
+        <a class="page" href="#" aria-label="이전">‹</a>
+        <a class="page active" href="#">1</a>
+        <a class="page" href="#" aria-label="다음">›</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

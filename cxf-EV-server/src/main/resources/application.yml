@@ -1,0 +1,27 @@
+server:
+  port: 8080
+  error:
+    include-message: always
+    error:
+      whitelabel:
+        enabled: false
+
+logging:
+  level:
+    root: INFO
+    org:
+      example:
+        cxfserver: DEBUG
+
+#By default, the path for cxf is: /services
+cxf:
+  #Overriding the default path
+  path: /soap/api
+  servlet:
+    init:
+      hide-service-list-page: true
+
+spring:
+  profiles:
+    active: local
+
