@@ -1,0 +1,848 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project id="1832ac6c-5254-411a-9b58-42463d05fc09" activeEnvironment="Default" name="SetVariablesRequest" resourceRoot="" soapui-version="5.10.1" abortOnError="false" runType="SEQUENTIAL" xmlns:con="http://eviware.com/soapui/config"><con:settings/><con:interface xsi:type="con:WsdlInterface" id="4d65ce9a-81d8-433d-9726-b069f47c0ffa" wsaVersion="NONE" name="SetVariables_endpointServiceSoapBinding" type="wsdl" bindingName="{http://endpoint.cxfevserver.example.com/}SetVariables_endpointServiceSoapBinding" soapVersion="1_1" anonymous="optional" definition="http://192.168.0.14:8080/soap/api/setvariables?wsdl" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings/><con:definitionCache type="TEXT" rootPart="http://192.168.0.14:8080/soap/api/setvariables?wsdl"><con:part><con:url>http://192.168.0.14:8080/soap/api/setvariables?wsdl</con:url><con:content><![CDATA[<wsdl:definitions name="SetVariables_endpointService" targetNamespace="http://endpoint.cxfevserver.example.com/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://endpoint.cxfevserver.example.com/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:ns3="http://schemas.xmlsoap.org/soap/http" xmlns:ns1="http://iec.ch/TC57/2021/wsdl/IEC61968-100_Ed2_Generic">
+  <wsdl:import location="http://192.168.0.14:8080/soap/api/setvariables?wsdl=IEC61968-100_Ed2_Generic_Port.wsdl" namespace="http://iec.ch/TC57/2021/wsdl/IEC61968-100_Ed2_Generic"></wsdl:import>
+  <wsdl:binding name="SetVariables_endpointServiceSoapBinding" type="ns1:IEC61968-100_Ed2_Generic_Port">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="Create">
+      <soap:operation soapAction="http://iec.ch/TC57/2021/IEC61968-100_Ed2_Generic/Create" style="document"/>
+      <wsdl:input name="Create">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="CreateResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="FaultMessage">
+        <soap:fault name="FaultMessage" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="SetVariables_endpointService">
+    <wsdl:port binding="tns:SetVariables_endpointServiceSoapBinding" name="SetVariables_endpointPort">
+      <soap:address location="http://192.168.0.14:8080/soap/api/setvariables"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>]]></con:content><con:type>http://schemas.xmlsoap.org/wsdl/</con:type></con:part><con:part><con:url>http://192.168.0.14:8080/soap/api/setvariables?wsdl=IEC61968-100_Ed2_Generic_Port.wsdl</con:url><con:content><![CDATA[<wsdl:definitions name="IEC61968-100_Ed2_Generic_Port" targetNamespace="http://iec.ch/TC57/2021/wsdl/IEC61968-100_Ed2_Generic" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:ns2="http://iec.ch/TC57/2021/schema/message" xmlns:ns1="http://iec.ch/TC57/2021/wsdl/IEC61968-100_Ed2_Generic">
+  <wsdl:types>
+    <xs:schema targetNamespace="http://www.desktop-t0gj93f.net/2024/cim" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://www.desktop-t0gj93f.net/2024/cim">
+      <xs:element name="ACDCConverter" type="tns:ACDCConverter"/>
+      <xs:element name="ACDCConverterDCTerminal" type="tns:ACDCConverterDCTerminal"/>
+      <xs:element name="ACDCSoftOpenPoint" type="tns:ACDCSoftOpenPoint"/>
+      <xs:element name="ACDCTerminal" type="tns:ACDCTerminal"/>
+      <xs:element name="ActivePower" type="tns:ActivePower"/>
+      <xs:element name="ActivePowerPerCurrentFlow" type="tns:ActivePowerPerCurrentFlow"/>
+      <xs:element name="Analog" type="tns:Analog"/>
+      <xs:element name="AnalogControl" type="tns:AnalogControl"/>
+      <xs:element name="AnalogValue" type="tns:AnalogValue"/>
+      <xs:element name="ApparentPower" type="tns:ApparentPower"/>
+      <xs:element name="Asset" type="tns:Asset"/>
+      <xs:element name="AssetContainer" type="tns:AssetContainer"/>
+      <xs:element name="BatteryUnit" type="tns:BatteryUnit"/>
+      <xs:element name="Boolean" type="tns:Boolean"/>
+      <xs:element name="CapacitancePerLength" type="tns:CapacitancePerLength"/>
+      <xs:element name="Command" type="tns:Command"/>
+      <xs:element name="ConductingEquipment" type="tns:ConductingEquipment"/>
+      <xs:element name="ConnectivityNode" type="tns:ConnectivityNode"/>
+      <xs:element name="Control" type="tns:Control"/>
+      <xs:element name="DCBaseTerminal" type="tns:DCBaseTerminal"/>
+      <xs:element name="DCBusbar" type="tns:DCBusbar"/>
+      <xs:element name="DCConductingEquipment" type="tns:DCConductingEquipment"/>
+      <xs:element name="DCConnector" type="tns:DCConnector"/>
+      <xs:element name="DCDCSoftOpenPoint" type="tns:DCDCSoftOpenPoint"/>
+      <xs:element name="DCEnergyConnection" type="tns:DCEnergyConnection"/>
+      <xs:element name="DCEnergyConsumer" type="tns:DCEnergyConsumer"/>
+      <xs:element name="DCJunction" type="tns:DCJunction"/>
+      <xs:element name="DCLineSegment" type="tns:DCLineSegment"/>
+      <xs:element name="DCNode" type="tns:DCNode"/>
+      <xs:element name="DCPowerElectronicsConnection" type="tns:DCPowerElectronicsConnection"/>
+      <xs:element name="DCRegulatingCondEq" type="tns:DCRegulatingCondEq"/>
+      <xs:element name="DCSwitch" type="tns:DCSwitch"/>
+      <xs:element name="DCTerminal" type="tns:DCTerminal"/>
+      <xs:element name="DateTime" type="tns:DateTime"/>
+      <xs:element name="Discrete" type="tns:Discrete"/>
+      <xs:element name="DiscreteValue" type="tns:DiscreteValue"/>
+      <xs:element name="Document" type="tns:Document"/>
+      <xs:element name="EndDevice" type="tns:EndDevice"/>
+      <xs:element name="Equipment" type="tns:Equipment"/>
+      <xs:element name="Float" type="tns:Float"/>
+      <xs:element name="IOPoint" type="tns:IOPoint"/>
+      <xs:element name="IdentifiedObject" type="tns:IdentifiedObject"/>
+      <xs:element name="InductancePerLength" type="tns:InductancePerLength"/>
+      <xs:element name="Integer" type="tns:Integer"/>
+      <xs:element name="Length" type="tns:Length"/>
+      <xs:element name="Measurement" type="tns:Measurement"/>
+      <xs:element name="MeasurementValue" type="tns:MeasurementValue"/>
+      <xs:element name="Meter" type="tns:Meter"/>
+      <xs:element name="MeterReadSchedule" type="tns:MeterReadSchedule"/>
+      <xs:element name="PerLengthDCLineParameter" type="tns:PerLengthDCLineParameter"/>
+      <xs:element name="PerLengthLineParameter" type="tns:PerLengthLineParameter"/>
+      <xs:element name="PowerElectronicsUnit" type="tns:PowerElectronicsUnit"/>
+      <xs:element name="PowerSystemResource" type="tns:PowerSystemResource"/>
+      <xs:element name="ReactancePerLength" type="tns:ReactancePerLength"/>
+      <xs:element name="ReactivePower" type="tns:ReactivePower"/>
+      <xs:element name="ReadingType" type="tns:ReadingType"/>
+      <xs:element name="RealEnergy" type="tns:RealEnergy"/>
+      <xs:element name="Resistance" type="tns:Resistance"/>
+      <xs:element name="ResistancePerLength" type="tns:ResistancePerLength"/>
+      <xs:element name="Seconds" type="tns:Seconds"/>
+      <xs:element name="SetPoint" type="tns:SetPoint"/>
+      <xs:element name="String" type="tns:String"/>
+      <xs:element name="Terminal" type="tns:Terminal"/>
+      <xs:element name="TimeSchedule" type="tns:TimeSchedule"/>
+      <xs:element name="Voltage" type="tns:Voltage"/>
+      <xs:element name="VsConverter" type="tns:VsConverter"/>
+      <xs:complexType name="ACDCConverterDCTerminal">
+        <xs:complexContent>
+          <xs:extension base="tns:DCBaseTerminal">
+            <xs:sequence>
+              <xs:element name="DCConductingEquipment" type="tns:ACDCConverter"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="DCBaseTerminal">
+        <xs:complexContent>
+          <xs:extension base="tns:ACDCTerminal">
+            <xs:sequence/>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="ACDCTerminal">
+        <xs:complexContent>
+          <xs:extension base="tns:IdentifiedObject">
+            <xs:sequence/>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="IdentifiedObject">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="aliasName" type="tns:String"/>
+          <xs:element minOccurs="0" name="mRID" type="tns:String"/>
+          <xs:element minOccurs="0" name="name" type="tns:String"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="ACDCConverter">
+        <xs:complexContent>
+          <xs:extension base="tns:ConductingEquipment">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="baseS" type="tns:ApparentPower"/>
+              <xs:element minOccurs="0" name="ratedUdc" type="tns:Voltage"/>
+              <xs:element minOccurs="0" name="uc" type="tns:Voltage"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="ConductingEquipment">
+        <xs:complexContent>
+          <xs:extension base="tns:Equipment">
+            <xs:sequence/>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="Equipment">
+        <xs:complexContent>
+          <xs:extension base="tns:PowerSystemResource">
+            <xs:sequence/>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="PowerSystemResource">
+        <xs:complexContent>
+          <xs:extension base="tns:IdentifiedObject">
+            <xs:sequence>
+              <xs:element maxOccurs="unbounded" minOccurs="0" name="Controls" type="tns:Control"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="ApparentPower">
+        <xs:sequence/>
+      </xs:complexType>
+      <xs:complexType name="Voltage">
+        <xs:sequence/>
+      </xs:complexType>
+      <xs:complexType name="Control">
+        <xs:complexContent>
+          <xs:extension base="tns:IOPoint">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="controlType" type="tns:String"/>
+              <xs:element minOccurs="0" name="timeStamp" type="tns:DateTime"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="IOPoint">
+        <xs:complexContent>
+          <xs:extension base="tns:IdentifiedObject">
+            <xs:sequence/>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="String">
+        <xs:sequence/>
+      </xs:complexType>
+      <xs:complexType name="DateTime">
+        <xs:sequence/>
+      </xs:complexType>
+      <xs:complexType name="Asset">
+        <xs:complexContent>
+          <xs:extension base="tns:IdentifiedObject">
+            <xs:sequence/>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="AssetContainer">
+        <xs:complexContent>
+          <xs:extension base="tns:Asset">
+            <xs:sequence/>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="EndDevice">
+        <xs:complexContent>
+          <xs:extension base="tns:AssetContainer">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="isVirtual" type="tns:Boolean"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="Boolean">
+        <xs:sequence/>
+      </xs:complexType>
+      <xs:complexType name="Meter">
+        <xs:complexContent>
+          <xs:extension base="tns:EndDevice">
+            <xs:sequence/>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="Document">
+        <xs:complexContent>
+          <xs:extension base="tns:IdentifiedObject">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="type" type="tns:String"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="TimeSchedule">
+        <xs:complexContent>
+          <xs:extension base="tns:Document">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="recurrencePeriod" type="tns:Seconds"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="Seconds">
+        <xs:sequence/>
+      </xs:complexType>
+      <xs:complexType name="MeterReadSchedule">
+        <xs:complexContent>
+          <xs:extension base="tns:Document">
+            <xs:sequence>
+              <xs:element maxOccurs="unbounded" minOccurs="0" name="EndDevice" type="tns:EndDevice"/>
+              <xs:element maxOccurs="unbounded" minOccurs="0" name="ReadingType" type="tns:ReadingType"/>
+              <xs:element maxOccurs="unbounded" minOccurs="0" name="TimeSchedule" type="tns:TimeSchedule"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="ReadingType">
+        <xs:complexContent>
+          <xs:extension base="tns:IdentifiedObject">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="flowDirection" type="xs:string"/>
+              <xs:element minOccurs="0" name="macroPeriod" type="xs:string"/>
+              <xs:element minOccurs="0" name="measurementKind" type="xs:string"/>
+              <xs:element minOccurs="0" name="measuringPeriod" type="xs:string"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="ConnectivityNode">
+        <xs:complexContent>
+          <xs:extension base="tns:IdentifiedObject">
+            <xs:sequence/>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="DCNode">
+        <xs:complexContent>
+          <xs:extension base="tns:IdentifiedObject">
+            <xs:sequence>
+              <xs:element maxOccurs="unbounded" minOccurs="0" name="DCTerminals" type="tns:DCBaseTerminal"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="Terminal">
+        <xs:complexContent>
+          <xs:extension base="tns:ACDCTerminal">
+            <xs:sequence>
+              <xs:element name="ConductingEquipment" type="tns:ConductingEquipment"/>
+              <xs:element minOccurs="0" name="ConnectivityNode" type="tns:ConnectivityNode"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="DCTerminal">
+        <xs:complexContent>
+          <xs:extension base="tns:DCBaseTerminal">
+            <xs:sequence/>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="Measurement">
+        <xs:complexContent>
+          <xs:extension base="tns:IdentifiedObject">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="measurementType" type="tns:String"/>
+              <xs:element minOccurs="0" name="Terminal" type="tns:ACDCTerminal"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="Analog">
+        <xs:complexContent>
+          <xs:extension base="tns:Measurement">
+            <xs:sequence>
+              <xs:element maxOccurs="unbounded" minOccurs="0" name="AnalogValues" type="tns:AnalogValue"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="AnalogValue">
+        <xs:complexContent>
+          <xs:extension base="tns:MeasurementValue">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="value" type="tns:Float"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="MeasurementValue">
+        <xs:complexContent>
+          <xs:extension base="tns:IOPoint">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="timeStamp" type="tns:DateTime"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="Float">
+        <xs:sequence/>
+      </xs:complexType>
+      <xs:complexType name="DiscreteValue">
+        <xs:complexContent>
+          <xs:extension base="tns:MeasurementValue">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="value" type="tns:Integer"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="Integer">
+        <xs:sequence/>
+      </xs:complexType>
+      <xs:complexType name="Discrete">
+        <xs:complexContent>
+          <xs:extension base="tns:Measurement">
+            <xs:sequence>
+              <xs:element maxOccurs="unbounded" minOccurs="0" name="DiscreteValues" type="tns:DiscreteValue"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="PerLengthLineParameter">
+        <xs:complexContent>
+          <xs:extension base="tns:IdentifiedObject">
+            <xs:sequence/>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="PerLengthDCLineParameter">
+        <xs:complexContent>
+          <xs:extension base="tns:PerLengthLineParameter">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="capacitance" type="tns:CapacitancePerLength"/>
+              <xs:element minOccurs="0" name="inductance" type="tns:InductancePerLength"/>
+              <xs:element minOccurs="0" name="resistance" type="tns:ResistancePerLength"/>
+              <xs:element maxOccurs="unbounded" minOccurs="0" name="DCLineSegments" type="tns:DCLineSegment"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="CapacitancePerLength">
+        <xs:sequence/>
+      </xs:complexType>
+      <xs:complexType name="InductancePerLength">
+        <xs:sequence/>
+      </xs:complexType>
+      <xs:complexType name="ResistancePerLength">
+        <xs:sequence/>
+      </xs:complexType>
+      <xs:complexType name="DCLineSegment">
+        <xs:complexContent>
+          <xs:extension base="tns:DCConductingEquipment">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="length" type="tns:Length"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="DCConductingEquipment">
+        <xs:complexContent>
+          <xs:extension base="tns:Equipment">
+            <xs:sequence>
+              <xs:element maxOccurs="unbounded" minOccurs="0" name="DCTerminals" type="tns:DCTerminal"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="Length">
+        <xs:sequence/>
+      </xs:complexType>
+      <xs:complexType name="DCBusbar">
+        <xs:complexContent>
+          <xs:extension base="tns:DCConductingEquipment">
+            <xs:sequence/>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="DCSwitch">
+        <xs:complexContent>
+          <xs:extension base="tns:DCConductingEquipment">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="normalOpen" type="xs:boolean"/>
+              <xs:element minOccurs="0" name="open" type="xs:boolean"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="DCDCSoftOpenPoint">
+        <xs:complexContent>
+          <xs:extension base="tns:DCConductingEquipment">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="capacity" type="tns:ActivePower"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="ActivePower">
+        <xs:sequence/>
+      </xs:complexType>
+      <xs:complexType name="DCConnector">
+        <xs:complexContent>
+          <xs:extension base="tns:DCConductingEquipment">
+            <xs:sequence/>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="DCJunction">
+        <xs:complexContent>
+          <xs:extension base="tns:DCConnector">
+            <xs:sequence/>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="DCEnergyConnection">
+        <xs:complexContent>
+          <xs:extension base="tns:DCConductingEquipment">
+            <xs:sequence/>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="DCEnergyConsumer">
+        <xs:complexContent>
+          <xs:extension base="tns:DCEnergyConnection">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="pfixed" type="tns:ActivePower"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="DCRegulatingCondEq">
+        <xs:complexContent>
+          <xs:extension base="tns:DCEnergyConnection">
+            <xs:sequence/>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="DCPowerElectronicsConnection">
+        <xs:complexContent>
+          <xs:extension base="tns:DCRegulatingCondEq">
+            <xs:sequence>
+              <xs:element maxOccurs="unbounded" minOccurs="0" name="PowerElectronicsUnit" type="tns:PowerElectronicsUnit"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="PowerElectronicsUnit">
+        <xs:complexContent>
+          <xs:extension base="tns:Equipment">
+            <xs:sequence/>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="BatteryUnit">
+        <xs:complexContent>
+          <xs:extension base="tns:PowerElectronicsUnit">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="ratedE" type="tns:RealEnergy"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="RealEnergy">
+        <xs:sequence/>
+      </xs:complexType>
+      <xs:complexType name="Command">
+        <xs:complexContent>
+          <xs:extension base="tns:Control">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="value" type="tns:Integer"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="AnalogControl">
+        <xs:complexContent>
+          <xs:extension base="tns:Control">
+            <xs:sequence/>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="SetPoint">
+        <xs:complexContent>
+          <xs:extension base="tns:AnalogControl">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="value" type="tns:Float"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="VsConverter">
+        <xs:complexContent>
+          <xs:extension base="tns:ACDCConverter">
+            <xs:sequence/>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="ACDCSoftOpenPoint">
+        <xs:complexContent>
+          <xs:extension base="tns:VsConverter">
+            <xs:sequence/>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="ActivePowerPerCurrentFlow">
+        <xs:sequence/>
+      </xs:complexType>
+      <xs:complexType name="ReactancePerLength">
+        <xs:sequence/>
+      </xs:complexType>
+      <xs:complexType name="ReactivePower">
+        <xs:sequence/>
+      </xs:complexType>
+      <xs:complexType name="Resistance">
+        <xs:sequence/>
+      </xs:complexType>
+    </xs:schema>
+    <xs:schema elementFormDefault="qualified" targetNamespace="http://iec.ch/TC57/2021/schema/message" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://iec.ch/TC57/2021/schema/message">
+      <xs:element name="CreateRequestMessage">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Header">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Verb" type="xs:string"/>
+                  <xs:element name="Noun" type="xs:string"/>
+                  <xs:element name="Timestamp" type="xs:dateTime"/>
+                  <xs:element name="MessageID" type="xs:string"/>
+                  <xs:element name="CorrelationID" type="xs:string"/>
+                  <xs:element minOccurs="0" name="ReplyAddress" type="xs:string"/>
+                  <xs:element minOccurs="0" name="AckRequired" type="xs:boolean"/>
+                  <xs:element minOccurs="0" name="Source" type="xs:string"/>
+                  <xs:element minOccurs="0" name="User" type="tns:UserType"/>
+                  <xs:element minOccurs="0" name="Comment" type="xs:string"/>
+                  <xs:element maxOccurs="unbounded" minOccurs="0" name="Property" type="tns:MessagePropertyType"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" name="Payload">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:any namespace="##other" processContents="lax"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" name="CompressedPayload" type="tns:CompressedPayloadType"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="CreateResponseMessage">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Header" type="tns:ResponseHeaderType"/>
+            <xs:element name="Reply" type="tns:ReplyType"/>
+            <xs:element minOccurs="0" name="Payload">
+              <xs:complexType>
+                <xs:sequence/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" name="CompressedPayload" type="tns:CompressedPayloadType"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="FaultMessage">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Reply" type="tns:ReplyType"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:complexType name="UserType">
+        <xs:sequence>
+          <xs:element name="UserID" type="xs:string"/>
+          <xs:element minOccurs="0" name="Organization" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="MessagePropertyType">
+        <xs:sequence>
+          <xs:element name="Name" type="xs:string"/>
+          <xs:element minOccurs="0" name="Value" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="ResponseHeaderType">
+        <xs:sequence>
+          <xs:element name="Verb" type="xs:string"/>
+          <xs:element name="Noun" type="xs:string"/>
+          <xs:element name="Timestamp" type="xs:dateTime"/>
+          <xs:element name="MessageID" type="xs:string"/>
+          <xs:element name="CorrelationID" type="xs:string"/>
+          <xs:element minOccurs="0" name="MessageSequence" type="tns:MessageSequenceType"/>
+          <xs:element minOccurs="0" name="Source" type="xs:string"/>
+          <xs:element minOccurs="0" name="User" type="tns:UserType"/>
+          <xs:element minOccurs="0" name="Comment" type="xs:string"/>
+          <xs:element maxOccurs="unbounded" minOccurs="0" name="Property" type="tns:MessagePropertyType"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="MessageSequenceType">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="SequenceNumber" type="xs:unsignedInt"/>
+          <xs:element minOccurs="0" name="LastMessage" type="xs:boolean"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="ReplyType">
+        <xs:sequence>
+          <xs:element maxOccurs="unbounded" name="Status">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension base="tns:StatusType">
+                  <xs:sequence/>
+                </xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="StatusType">
+        <xs:sequence>
+          <xs:element name="Level" type="xs:string"/>
+          <xs:element name="Code" type="xs:string"/>
+          <xs:element minOccurs="0" name="Namespace" type="xs:string"/>
+          <xs:element minOccurs="0" name="Reason" type="xs:string"/>
+          <xs:element maxOccurs="unbounded" minOccurs="0" name="ObjectID" type="tns:IdentifierType"/>
+          <xs:element maxOccurs="unbounded" minOccurs="0" name="OperationSet">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="OperationSetID" type="xs:string"/>
+                <xs:element maxOccurs="unbounded" minOccurs="0" name="Operation">
+                  <xs:complexType>
+                    <xs:sequence>
+                      <xs:element name="OperationID" type="xs:unsignedInt"/>
+                      <xs:element maxOccurs="unbounded" minOccurs="0" name="ObjectID" type="tns:IdentifierType"/>
+                      <xs:element maxOccurs="unbounded" minOccurs="0" name="UpdateID" type="xs:string"/>
+                      <xs:element maxOccurs="unbounded" minOccurs="0" name="TransactionID" type="xs:string"/>
+                    </xs:sequence>
+                  </xs:complexType>
+                </xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element maxOccurs="unbounded" minOccurs="0" name="UpdateID" type="xs:string"/>
+          <xs:element maxOccurs="unbounded" minOccurs="0" name="TransactionID" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="IdentifierType">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="mRID" type="xs:string"/>
+          <xs:element maxOccurs="unbounded" minOccurs="0" name="Names" type="tns:Name"/>
+          <xs:element minOccurs="0" name="ObjectType" type="tns:ObjectType"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="Name">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="mRID" type="xs:string"/>
+          <xs:element minOccurs="0" name="name" type="xs:string"/>
+          <xs:element minOccurs="0" name="NameAuthority">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element minOccurs="0" name="mRID" type="xs:string"/>
+                <xs:element minOccurs="0" name="name" type="xs:string"/>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" name="NameType">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element minOccurs="0" name="mRID" type="xs:string"/>
+                <xs:element minOccurs="0" name="name" type="xs:string"/>
+                <xs:element minOccurs="0" name="NameTypeAuthority">
+                  <xs:complexType>
+                    <xs:sequence>
+                      <xs:element minOccurs="0" name="mRID" type="xs:string"/>
+                      <xs:element minOccurs="0" name="name" type="xs:string"/>
+                    </xs:sequence>
+                  </xs:complexType>
+                </xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="ObjectType">
+        <xs:sequence>
+          <xs:element name="type" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="CompressedPayloadType">
+        <xs:sequence>
+          <xs:element name="CompressionKind" type="xs:string"/>
+          <xs:element name="Base64" type="xs:base64Binary"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="ResponseOperationSetType">
+        <xs:sequence>
+          <xs:element name="OperationSetID" type="xs:string"/>
+          <xs:element maxOccurs="unbounded" name="Operation" type="tns:ResponseOperationType"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="ResponseOperationType">
+        <xs:sequence>
+          <xs:element name="OperationID" type="xs:unsignedInt"/>
+          <xs:element name="Verb" type="xs:string"/>
+          <xs:element name="Noun" type="xs:string"/>
+          <xs:element minOccurs="0" name="Comment" type="xs:string"/>
+          <xs:element maxOccurs="unbounded" minOccurs="0" name="Property" type="tns:MessagePropertyType"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="SimpleAckReplyType">
+        <xs:sequence>
+          <xs:element name="Header" type="tns:ResponseHeaderType"/>
+          <xs:element name="Reply">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="Status">
+                  <xs:complexType>
+                    <xs:sequence>
+                      <xs:element name="Level" type="xs:string"/>
+                      <xs:element name="Code" type="xs:string"/>
+                      <xs:element minOccurs="0" name="Reason" type="xs:string"/>
+                    </xs:sequence>
+                  </xs:complexType>
+                </xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="RequestHeaderType">
+        <xs:sequence>
+          <xs:element name="Verb" type="xs:string"/>
+          <xs:element name="Noun" type="xs:string"/>
+          <xs:element name="Timestamp" type="xs:dateTime"/>
+          <xs:element name="MessageID" type="xs:string"/>
+          <xs:element name="CorrelationID" type="xs:string"/>
+          <xs:element minOccurs="0" name="ReplyAddress" type="xs:string"/>
+          <xs:element minOccurs="0" name="AckRequired" type="xs:boolean"/>
+          <xs:element minOccurs="0" name="Source" type="xs:string"/>
+          <xs:element minOccurs="0" name="User" type="tns:UserType"/>
+          <xs:element minOccurs="0" name="Comment" type="xs:string"/>
+          <xs:element maxOccurs="unbounded" minOccurs="0" name="Property" type="tns:MessagePropertyType"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:simpleType name="RequestVerbType">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="cancel"/>
+          <xs:enumeration value="change"/>
+          <xs:enumeration value="create"/>
+          <xs:enumeration value="delete"/>
+          <xs:enumeration value="get"/>
+          <xs:enumeration value="execute"/>
+          <xs:enumeration value="update"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="ResponseVerbType">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="reply"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:schema>
+  </wsdl:types>
+  <wsdl:message name="Create">
+    <wsdl:part element="ns2:CreateRequestMessage" name="RequestMessage"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="CreateResponse">
+    <wsdl:part element="ns2:CreateResponseMessage" name="ResponseMessage"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="FaultMessage">
+    <wsdl:part element="ns2:FaultMessage" name="FaultMessage"></wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="IEC61968-100_Ed2_Generic_Port">
+    <wsdl:operation name="Create">
+      <wsdl:input message="ns1:Create" name="Create"></wsdl:input>
+      <wsdl:output message="ns1:CreateResponse" name="CreateResponse"></wsdl:output>
+      <wsdl:fault message="ns1:FaultMessage" name="FaultMessage"></wsdl:fault>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>]]></con:content><con:type>http://schemas.xmlsoap.org/wsdl/</con:type></con:part></con:definitionCache><con:endpoints><con:endpoint>http://192.168.0.14:8080/soap/api/setvariables</con:endpoint></con:endpoints><con:operation id="f20a406b-d5e7-429e-8609-b38edbdd4e62" isOneWay="false" action="http://iec.ch/TC57/2021/IEC61968-100_Ed2_Generic/Create" name="Create" bindingOperationName="Create" type="Request-Response" outputName="CreateResponse" inputName="Create" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="b86567fd-8f55-4442-ab7a-b4c272ce854f" name="Request 1"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://192.168.0.14:8080/soap/api/setvariables</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <CreateRequestMessage xmlns="http://iec.ch/TC57/2021/schema/message">
+          <Header>
+              <Verb>create</Verb>
+              <Noun>SetVariablesRequest</Noun>
+              <Timestamp>2025-05-15T17:50:32+09:00</Timestamp>
+              <MessageID>fbb1c893-83c9-47b2-8cca-b8f8859315e6</MessageID>
+              <CorrelationID>f71ca7f6-ea63-435c-a169-ce38fba5d40f</CorrelationID>
+          </Header>
+          <Payload>
+              <rdf:RDF xmlns:cim="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xml:base="http://example.com/ev/model">
+                  <cim:Meter rdf:ID="10002">
+                      <cim:IdentifiedObject.aliasName>SampledDataCtrlr</cim:IdentifiedObject.aliasName>
+                  </cim:Meter>
+                  <cim:MeterReadSchedule rdf:ID="100004">
+                      <cim:IdentifiedObject.aliasName>MeterReadSchedule100004</cim:IdentifiedObject.aliasName>
+                      <cim:Document.type>Energy.Active.Import.Register</cim:Document.type>
+                      <cim:MeterReadSchedule.ReadingType rdf:resource="#100001"/>
+                      <cim:MeterReadSchedule.EndDevice rdf:resource="#10002"/>
+                      <cim:MeterReadSchedule.TimeSchedule rdf:resource="#100003"/>
+                  </cim:MeterReadSchedule>
+                  <cim:ReadingType rdf:ID="100001">
+                      <cim:ReadingType.measurementKind>energy</cim:ReadingType.measurementKind>
+                      <cim:ReadingType.accumulation>bulkQuantity</cim:ReadingType.accumulation>
+                      <cim:ReadingType.unit>Wh</cim:ReadingType.unit>
+                      <cim:ReadingType.multiplier>none</cim:ReadingType.multiplier>
+                      <cim:ReadingType.flowDirection>forward</cim:ReadingType.flowDirection>
+                  </cim:ReadingType>
+                  <cim:TimeSchedule rdf:ID="100003">
+                      <cim:IdentifiedObject.aliasName>TxEndedInterval</cim:IdentifiedObject.aliasName>
+                      <cim:TimeSchedule.recurrencePeriod>0</cim:TimeSchedule.recurrencePeriod>
+                  </cim:TimeSchedule>
+              </rdf:RDF>
+          </Payload>
+      </CreateRequestMessage>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://iec.ch/TC57/2021/IEC61968-100_Ed2_Generic/Create"/><con:wsrmConfig version="1.2"/></con:call></con:operation></con:interface><con:properties/><con:wssContainer/><con:oAuth2ProfileContainer/><con:oAuth1ProfileContainer/></con:soapui-project>
