@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CreateRequestMessage>
+    <Header>
+        <Verb>create</Verb>
+        <Noun>SetVariablesRequest</Noun>
+        <Timestamp>2025-05-15T17:50:32+09:00</Timestamp>
+        <MessageID>fbb1c893-83c9-47b2-8cca-b8f8859315e6</MessageID>
+        <CorrelationID>f71ca7f6-ea63-435c-a169-ce38fba5d40f</CorrelationID>
+    </Header>
+    <Payload>
+        <rdf:RDF xmlns:cim="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xml:base="http://example.com/ev/model">
+            <cim:Meter rdf:ID="10002">
+                <cim:IdentifiedObject.aliasName>SampledDataCtrlr</cim:IdentifiedObject.aliasName>
+			</cim:Meter>
+            <cim:MeterReadSchedule rdf:ID="100004">
+                <cim:IdentifiedObject.aliasName>MeterReadSchedule100004</cim:IdentifiedObject.aliasName>
+                <cim:Document.type>Energy.Active.Import.Register</cim:Document.type>
+                <cim:MeterReadSchedule.ReadingType rdf:resource="#100001"/>
+                <cim:MeterReadSchedule.EndDevice rdf:resource="#10002"/>
+                <cim:MeterReadSchedule.TimeSchedule rdf:resource="#100003"/>
+            </cim:MeterReadSchedule>
+            <cim:ReadingType rdf:ID="100001">
+                <cim:ReadingType.measurementKind>energy</cim:ReadingType.measurementKind>
+                <cim:ReadingType.accumulation>bulkQuantity</cim:ReadingType.accumulation>
+                <cim:ReadingType.unit>Wh</cim:ReadingType.unit>
+                <cim:ReadingType.multiplier>none</cim:ReadingType.multiplier>
+                <cim:ReadingType.flowDirection>forward</cim:ReadingType.flowDirection>
+            </cim:ReadingType>
+            <cim:TimeSchedule rdf:ID="100003">
+                <cim:IdentifiedObject.aliasName>TxEndedInterval</cim:IdentifiedObject.aliasName>
+                <cim:TimeSchedule.recurrencePeriod>0</cim:TimeSchedule.recurrencePeriod>
+            </cim:TimeSchedule>
+        </rdf:RDF>
+    </Payload>
+</CreateRequestMessage>

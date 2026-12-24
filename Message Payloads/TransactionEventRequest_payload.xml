@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CreateRequestMessage>
+    <Header>
+        <Verb>create</Verb>
+        <Noun>TransactionEventRequest</Noun>
+        <Timestamp>2025-05-16T17:48:27+09:00</Timestamp>
+        <MessageID>bab1c893-83c9-47b2-8cca-c8e2655815e6</MessageID>
+        <CorrelationID>121a2af6-ea63-435c-a169-ce38adf5d20f</CorrelationID>
+    </Header>
+    <Payload>
+        <rdf:RDF xmlns:cim="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xml:base="http://example.com/ev/model">
+	        <cim:ChargingTransaction rdf:ID="Tx0294">
+		        <cim:ChargingTransaction.chargingState>Idle</cim:ChargingTransaction.chargingState>
+		        <cim:ChargingTransaction.transactionId>Tx0294</cim:ChargingTransaction.transactionId>
+	        </cim:ChargingTransaction>
+            <cim:ChargingTransactionEvent rdf:ID="TxEvnt0294">
+		        <cim:ChargingTransactionEvent.seqNo>1</cim:ChargingTransactionEvent.seqNo>
+	            <cim:ChargingTransactionEvent.eventTime>2025-05-16T17:48:26+09:00</cim:ChargingTransactionEvent.eventTime>
+                <cim:ActivityRecord.type>Ended</cim:ActivityRecord.type>
+                <cim:ActivityRecord.reason>EVDeparted</cim:ActivityRecord.reason>
+		        <cim:ChargingTransactionEvent.ChargingTransaction rdf:resource="#Tx0294"/>
+		        <cim:EndDeviceEvent.MeterReading rdf:resource="#METR001"/>
+                <cim:EndDeviceEvent.EndDevice rdf:resource="#MTR0502" />
+            </cim:ChargingTransactionEvent>
+            <cim:Meter rdf:ID="MTR0502">
+                <cim:IdentifiedObject.aliasName>Meter0502</cim:IdentifiedObject.aliasName>
+                <cim:Meter.MeterReadings rdf:resource="#METR001" />
+            </cim:Meter>
+            <cim:MeterReading rdf:ID="METR001"/>
+            <cim:Reading rdf:ID="MR001">
+                <cim:MeasurementValue.timeStamp>2025-05-16T17:48:25+09:00</cim:MeasurementValue.timeStamp>
+                <cim:BaseReading.value>12.34</cim:BaseReading.value>
+                <cim:Reading.ReadingType rdf:resource="#RT001" />
+                <cim:Reading.MeterReadings rdf:resource="#METR001" />
+            </cim:Reading>
+            <cim:ReadingType rdf:ID="RT001">
+                <cim:ReadingType.measurementKind>energy</cim:ReadingType.measurementKind>
+                <cim:ReadingType.accumulation>bulkQuantity</cim:ReadingType.accumulation>
+                <cim:ReadingType.unit>Wh</cim:ReadingType.unit>
+                <cim:ReadingType.multiplier>none</cim:ReadingType.multiplier>
+                <cim:ReadingType.flowDirection>forward</cim:ReadingType.flowDirection>
+            </cim:ReadingType>
+        </rdf:RDF>
+    </Payload>
+</CreateRequestMessage>

@@ -1,0 +1,1050 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema targetNamespace="http://www.desktop-t0gj93f.net/2024/cim" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:desk="http://www.desktop-t0gj93f.net/2024/cim" xmlns="http://www.desktop-t0gj93f.net/2024/cim">
+  <xs:annotation>
+    <xs:documentation>The IEC 61968 subpackages of the CIM are developed, standardized and maintained by the UCA community including its working groups and task forces.
+Currently, normative parts of the model support the needs of information exchange defined in IEC 61968-3, IEC 61968-4, IEC 61968-5, IEC 61968-6, IEC 61968-8, IEC 61968-9 and in IEC 61968-13.</xs:documentation>
+  </xs:annotation>
+  <xs:annotation>
+    <xs:documentation>Top package for IEC 61970.</xs:documentation>
+  </xs:annotation>
+  <xs:annotation>
+    <xs:documentation>This package contains the core information classes that support asset management applications that deal with the physical and lifecycle aspects of various network resources (as opposed to power system resource models defined in IEC61970::Wires package, which support network applications).</xs:documentation>
+  </xs:annotation>
+  <xs:element name="Asset" type="desk:Asset" />
+  <xs:complexType name="Asset">
+    <xs:annotation>
+      <xs:documentation>Tangible resource of the utility, including power system equipment, various end devices, cabinets, buildings, etc. For electrical network equipment, the role of the asset is defined through PowerSystemResource and its subclasses, defined mainly in the Wires model (refer to IEC61970-301 and model package IEC61970::Wires). Asset description places emphasis on the physical characteristics of the equipment fulfilling that role.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:IdentifiedObject">
+        <xs:sequence>
+          <xs:element name="critical" type="desk:Boolean" minOccurs="0" maxOccurs="1" />
+          <xs:element name="electronicAddress" type="desk:ElectronicAddress" minOccurs="0" maxOccurs="1" />
+          <xs:element name="initialCondition" type="desk:String" minOccurs="0" maxOccurs="1" />
+          <xs:element name="inUseDate" type="desk:InUseDate" minOccurs="0" maxOccurs="1" />
+          <xs:element name="inUseState" type="desk:InUseStateKind" minOccurs="0" maxOccurs="1" />
+          <xs:element name="kind" type="desk:AssetKind" minOccurs="0" maxOccurs="1" />
+          <xs:element name="lifecycleDate" type="desk:LifecycleDate" minOccurs="0" maxOccurs="1" />
+          <xs:element name="lifecycleState" type="desk:AssetLifecycleStateKind" minOccurs="0" maxOccurs="1" />
+          <xs:element name="position" type="desk:String" minOccurs="0" maxOccurs="1" />
+          <xs:element name="retiredReason" type="desk:RetiredReasonKind" minOccurs="0" maxOccurs="1" />
+          <xs:element name="serialNumber" type="desk:String" minOccurs="0" maxOccurs="1" />
+          <xs:element name="status" type="desk:Status" minOccurs="0" maxOccurs="1" />
+          <xs:element name="type" type="desk:String" minOccurs="0" maxOccurs="1" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:simpleType name="AssetKind">
+    <xs:restriction base="xs:string" />
+  </xs:simpleType>
+  <xs:simpleType name="AssetLifecycleStateKind">
+    <xs:restriction base="xs:string" />
+  </xs:simpleType>
+  <xs:element name="InUseDate" type="desk:InUseDate" />
+  <xs:complexType name="InUseDate">
+    <xs:sequence />
+  </xs:complexType>
+  <xs:simpleType name="InUseStateKind">
+    <xs:restriction base="xs:string" />
+  </xs:simpleType>
+  <xs:element name="LifecycleDate" type="desk:LifecycleDate" />
+  <xs:complexType name="LifecycleDate">
+    <xs:sequence />
+  </xs:complexType>
+  <xs:simpleType name="RetiredReasonKind">
+    <xs:restriction base="xs:string" />
+  </xs:simpleType>
+  <xs:element name="AssetContainer" type="desk:AssetContainer" />
+  <xs:complexType name="AssetContainer">
+    <xs:annotation>
+      <xs:documentation>Asset that is aggregation of other assets such as conductors, transformers, switchgear, land, fences, buildings, equipment, vehicles, etc.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:Asset">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:annotation>
+    <xs:documentation>This package contains the information classes that support distribution management in general.</xs:documentation>
+  </xs:annotation>
+  <xs:element name="Document" type="desk:Document" />
+  <xs:complexType name="Document">
+    <xs:annotation>
+      <xs:documentation>Parent class for different groupings of information collected and managed as a part of a business process. It will frequently contain references to other objects, such as assets, people and power system resources.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:IdentifiedObject">
+        <xs:sequence>
+          <xs:element name="authorName" type="desk:String" minOccurs="0" maxOccurs="1" />
+          <xs:element name="comment" type="desk:String" minOccurs="0" maxOccurs="1" />
+          <xs:element name="createdDateTime" type="desk:DateTime" minOccurs="0" maxOccurs="1" />
+          <xs:element name="docStatus" type="desk:Status" minOccurs="0" maxOccurs="1" />
+          <xs:element name="electronicAddress" type="desk:ElectronicAddress" minOccurs="0" maxOccurs="1" />
+          <xs:element name="lastModifiedDateTime" type="desk:DateTime" minOccurs="0" maxOccurs="1" />
+          <xs:element name="revisionNumber" type="desk:String" minOccurs="0" maxOccurs="1" />
+          <xs:element name="status" type="desk:Status" minOccurs="0" maxOccurs="1" />
+          <xs:element name="subject" type="desk:String" minOccurs="0" maxOccurs="1" />
+          <xs:element name="title" type="desk:String" minOccurs="0" maxOccurs="1" />
+          <xs:element name="type" type="desk:String" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Utility-specific classification of this document, according to its corporate standards, practices, and existing IT systems (e.g., for management of assets, maintenance, work, outage, customers, etc.).</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ElectronicAddress" type="desk:ElectronicAddress" />
+  <xs:complexType name="ElectronicAddress">
+    <xs:sequence />
+  </xs:complexType>
+  <xs:element name="Status" type="desk:Status" />
+  <xs:complexType name="Status">
+    <xs:sequence />
+  </xs:complexType>
+  <xs:element name="TimeSchedule" type="desk:TimeSchedule" />
+  <xs:complexType name="TimeSchedule">
+    <xs:annotation>
+      <xs:documentation>Description of anything that changes through time. Time schedule is used to perform a single-valued function of time. Use inherited 'type' attribute to give additional information on this schedule, such as: periodic (hourly, daily, weekly, monthly, etc.), day of the month, by date, calendar (specific times and dates).</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:Document">
+        <xs:sequence>
+          <xs:element name="disabled" type="desk:Boolean" minOccurs="0" maxOccurs="1" />
+          <xs:element name="offset" type="desk:Seconds" minOccurs="0" maxOccurs="1" />
+          <xs:element name="recurrencePattern" type="desk:String" minOccurs="0" maxOccurs="1" />
+          <xs:element name="recurrencePeriod" type="desk:Seconds" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Duration between time points, from the beginning of one period to the beginning of the next period. Note that a device like a meter may have multiple interval periods (e.g., 1 min, 5 min, 15 min, 30 min, or 60 min).</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="scheduleInterval" type="desk:DateTimeInterval" minOccurs="0" maxOccurs="1" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:annotation>
+    <xs:documentation>This package contains the core information classes that support end device applications with specialized classes for metering and premises area network devices, and remote reading functions. These classes are generally associated with the point where a service is delivered to the customer.</xs:documentation>
+  </xs:annotation>
+  <xs:simpleType name="AccumulationKind">
+    <xs:restriction base="xs:string" />
+  </xs:simpleType>
+  <xs:simpleType name="AggregateKind">
+    <xs:restriction base="xs:string" />
+  </xs:simpleType>
+  <xs:element name="EndDevice" type="desk:EndDevice" />
+  <xs:complexType name="EndDevice">
+    <xs:annotation>
+      <xs:documentation>Asset container that performs one or more end device functions. One type of end device is a meter which can perform metering, load management, connect/disconnect, accounting functions, etc. Some end devices, such as ones monitoring and controlling air conditioners, refrigerators, pool pumps may be connected to a meter. All end devices may have communication capability defined by the associated communication function(s). An end device may be owned by a consumer, a service provider, utility or otherwise.
+There may be a related end device function that identifies a sensor or control point within a metering application or communications systems (e.g., water, gas, electricity).
+Some devices may use an optical port that conforms to the ANSI C12.18 standard for communications.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:AssetContainer">
+        <xs:sequence>
+          <xs:element name="amrSystem" type="String" minOccurs="0" maxOccurs="1" />
+          <xs:element name="EVSENam" type="String" minOccurs="0" maxOccurs="1" />
+          <xs:element name="installCode" type="String" minOccurs="0" maxOccurs="1" />
+          <xs:element name="isPan" type="Boolean" minOccurs="0" maxOccurs="1" />
+          <xs:element name="isSmartInverter" type="Boolean" minOccurs="0" maxOccurs="1" />
+          <xs:element name="isVirtual" type="Boolean" minOccurs="0" maxOccurs="1" />
+          <xs:element name="timeZoneOffset" type="Minutes" minOccurs="0" maxOccurs="1" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:simpleType name="FlowDirectionKind">
+    <xs:annotation>
+      <xs:documentation>Kind of flow direction for reading/measured  values proper to some commodities such as, for example, energy, power, demand.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string" />
+  </xs:simpleType>
+  <xs:simpleType name="MacroPeriodKind">
+    <xs:annotation>
+      <xs:documentation>Kind of macro period for calculations on read / measured values.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string" />
+  </xs:simpleType>
+  <xs:simpleType name="MeasurementKind">
+    <xs:annotation>
+      <xs:documentation>Kind of read / measured value.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string" />
+  </xs:simpleType>
+  <xs:simpleType name="MeasuringPeriodKind">
+    <xs:annotation>
+      <xs:documentation>Kind of period for reading / measuring values.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string" />
+  </xs:simpleType>
+  <xs:element name="Meter" type="desk:Meter" />
+  <xs:complexType name="Meter">
+    <xs:annotation>
+      <xs:documentation>Physical asset that performs the metering role of the usage point. Used for measuring consumption and detection of events.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:EndDevice">
+        <xs:sequence>
+          <xs:element name="connectionCategory" type="desk:String" minOccurs="0" maxOccurs="1" />
+          <xs:element name="formNumber" type="desk:String" minOccurs="0" maxOccurs="1" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="MeterReadSchedule" type="desk:MeterReadSchedule" />
+  <xs:complexType name="MeterReadSchedule">
+    <xs:complexContent>
+      <xs:extension base="desk:Document">
+        <xs:sequence>
+          <xs:element name="EndDevice" type="desk:EndDevice" minOccurs="0" maxOccurs="unbounded">
+            <xs:annotation>
+              <xs:documentation>All end devices for the meter read schedule.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="ReadingType" type="desk:ReadingType" minOccurs="0" maxOccurs="unbounded">
+            <xs:annotation>
+              <xs:documentation>All reading types for the meter read schedule.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="TimeSchedule" type="desk:TimeSchedule" minOccurs="0" maxOccurs="unbounded">
+            <xs:annotation>
+              <xs:documentation>All time schedules for the meter read schedule.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ReadingType" type="desk:ReadingType" />
+  <xs:complexType name="ReadingType">
+    <xs:annotation>
+      <xs:documentation>Detailed description for a type of a reading value. Values in attributes allow for the creation of recommended codes to be used for identifying reading value types as follows: &lt;macroPeriod&gt;..&lt;measuringPeriod&gt;..&lt;flowDirection&gt;.&lt;commodity&gt;.&lt;measurementKind&gt;.&lt;interharmonic.numerator&gt;.&lt;interharmonic.denominator&gt;...&lt;tou&gt;.&lt;cpp&gt;.&lt;consumptionTier&gt;..&lt;multiplier&gt;.&lt;unit&gt;.&lt;currency&gt;.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:IdentifiedObject">
+        <xs:sequence>
+          <xs:element name="accumulation" type="desk:AccumulationKind" minOccurs="0" maxOccurs="1" />
+          <xs:element name="aggregate" type="desk:AggregateKind" minOccurs="0" maxOccurs="1" />
+          <xs:element name="consumptionTier" type="desk:Integer" minOccurs="0" maxOccurs="1" />
+          <xs:element name="flowDirection" type="desk:FlowDirectionKind" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Flow direction for a reading where the direction of flow of the commodity is important (for electricity measurements this includes current, energy, power, and demand).</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="macroPeriod" type="desk:MacroPeriodKind" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Time period of interest that reflects how the reading is viewed or captured over a long period of time.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="measurementKind" type="desk:MeasurementKind" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Identifies "what" is being measured, as refinement of 'commodity'. When combined with 'unit', it provides detail to the unit of measure. For example, 'energy' with a unit of measure of 'kWh' indicates to the user that active energy is being measured, while with 'kVAh' or 'kVArh', it indicates apparent energy and reactive energy, respectively. 'power' can be combined in a similar way with various power units of measure: Distortion power ('distortionVoltAmperes') with 'kVA' is different from 'power' with 'kVA'.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="measuringPeriod" type="desk:MeasuringPeriodKind" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Time attribute inherent or fundamental to the reading value (as opposed to 'macroPeriod' that supplies an "adjective" to describe aspects of a time period with regard to the measurement). It refers to the way the value was originally measured and not to the frequency at which it is reported or presented. For example, an hourly interval of consumption data would have value 'hourly' as an attribute. However in the case of an hourly sampled voltage value, the meterReadings schema would carry the 'hourly' interval size information.
+It is common for meters to report demand in a form that is measured over the course of a portion of an hour, while enterprise applications however commonly assume the demand (in kW or kVAr) normalised to 1 hour. The system that receives readings directly from the meter therefore shall perform this transformation before publishing readings for use by the other enterprise systems. The scalar used is chosen based on the block size (not any sub-interval size).</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="multiplier" type="desk:UnitMultiplier" minOccurs="0" maxOccurs="1" />
+          <xs:element name="phases" type="desk:PhaseCode" minOccurs="0" maxOccurs="1" />
+          <xs:element name="unit" type="desk:UnitSymbol" minOccurs="0" maxOccurs="1" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:annotation>
+    <xs:documentation>Content of the base CIM published as IEC 61970-301.</xs:documentation>
+  </xs:annotation>
+  <xs:annotation>
+    <xs:documentation>Contains the core PowerSystemResource and ConductingEquipment entities shared by all applications plus common collections of those entities. Not all applications require all the Core entities.  This package does not depend on any other package except the Domain package, but most of the other packages have associations and generalizations that depend on it.</xs:documentation>
+  </xs:annotation>
+  <xs:element name="ACDCTerminal" type="desk:ACDCTerminal" />
+  <xs:complexType name="ACDCTerminal">
+    <xs:annotation>
+      <xs:documentation>An electrical connection point (AC or DC) to a piece of conducting equipment. Terminals are connected at physical connection points called connectivity nodes.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:IdentifiedObject">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ConductingEquipment" type="desk:ConductingEquipment" />
+  <xs:complexType name="ConductingEquipment">
+    <xs:annotation>
+      <xs:documentation>The parts of the AC power system that are designed to carry current or that are conductively connected through terminals.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:Equipment">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ConnectivityNode" type="desk:ConnectivityNode" />
+  <xs:complexType name="ConnectivityNode">
+    <xs:annotation>
+      <xs:documentation>Connectivity nodes are points where terminals of AC conducting equipment are connected together with zero impedance.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:IdentifiedObject">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="Equipment" type="desk:Equipment" />
+  <xs:complexType name="Equipment">
+    <xs:annotation>
+      <xs:documentation>The parts of a power system that are physical devices, electronic or mechanical.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:PowerSystemResource">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="IdentifiedObject" type="desk:IdentifiedObject" />
+  <xs:complexType name="IdentifiedObject">
+    <xs:annotation>
+      <xs:documentation>This is a root class to provide common identification for all classes needing identification and naming attributes.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="aliasName" type="desk:String" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>The aliasName is free text human readable name of the object alternative to IdentifiedObject.name. It may be non unique and may not correlate to a naming hierarchy.
+The attribute aliasName is retained because of backwards compatibility between CIM relases. It is however recommended to replace aliasName with the Name class as aliasName is planned for retirement at a future time.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="DESE_EVSEId" type="String" minOccurs="0" maxOccurs="1" />
+      <xs:element name="mRID" type="desk:String" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Master resource identifier issued by a model authority. The mRID is unique within an exchange context. Global uniqueness is easily achieved by using a UUID, as specified in RFC 4122, for the mRID. The use of UUID is strongly recommended.
+For CIMXML data files in RDF syntax conforming to IEC 61970-552, the mRID is mapped to rdf:ID or rdf:about attributes that identify CIM object elements.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="name" type="desk:String" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>The name is any free human readable and possibly non unique text naming the object.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="PhaseCode">
+    <xs:restriction base="xs:string" />
+  </xs:simpleType>
+  <xs:element name="PowerSystemResource" type="desk:PowerSystemResource" />
+  <xs:complexType name="PowerSystemResource">
+    <xs:annotation>
+      <xs:documentation>A power system resource (PSR) can be an item of equipment such as a switch, an equipment container containing many individual items of equipment such as a substation, or an organisational entity such as sub-control area. Power system resources can have measurements associated.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:IdentifiedObject">
+        <xs:sequence>
+          <xs:element name="Controls" type="desk:Control" minOccurs="0" maxOccurs="unbounded">
+            <xs:annotation>
+              <xs:documentation>The controller outputs used to actually govern a regulating device, e.g. the magnetization of a synchronous machine or capacitor bank breaker actuator.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="Terminal" type="desk:Terminal" />
+  <xs:complexType name="Terminal">
+    <xs:annotation>
+      <xs:documentation>An AC electrical connection point to a piece of conducting equipment. Terminals are connected at physical connection points called connectivity nodes.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:ACDCTerminal">
+        <xs:sequence>
+          <xs:element name="ConductingEquipment" type="desk:ConductingEquipment" minOccurs="1" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>The conducting equipment of the terminal.  Conducting equipment have  terminals that may be connected to other conducting equipment terminals via connectivity nodes or topological nodes.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="ConnectivityNode" type="desk:ConnectivityNode" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>The connectivity node to which this terminal connects with zero impedance.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:annotation>
+    <xs:documentation>This package contains model for direct current equipment and controls.</xs:documentation>
+  </xs:annotation>
+  <xs:element name="ACDCConverter" type="desk:ACDCConverter" />
+  <xs:complexType name="ACDCConverter">
+    <xs:annotation>
+      <xs:documentation>A unit with valves for three phases, together with unit control equipment, essential protective and switching devices, DC storage capacitors, phase reactors and auxiliaries, if any, used for conversion.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:ConductingEquipment">
+        <xs:sequence>
+          <xs:element name="baseS" type="desk:ApparentPower" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Base apparent power of the converter pole. The attribute shall be a positive value.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="ratedUdc" type="desk:Voltage" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Rated converter DC voltage, also called UdN. The attribute shall be a positive value. It is converter뭩 configuration data used in power flow. For instance a bipolar HVDC link with value  200 kV has a 400kV difference between the dc lines.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="uc" type="desk:Voltage" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Line-to-line converter voltage, the voltage at the AC side of the valve. It is converter뭩 state variable, result from power flow. The attribute shall be a positive value.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ACDCConverterDCTerminal" type="desk:ACDCConverterDCTerminal" />
+  <xs:complexType name="ACDCConverterDCTerminal">
+    <xs:annotation>
+      <xs:documentation>A DC electrical connection point at the AC/DC converter. The AC/DC converter is electrically connected also to the AC side. The AC connection is inherited from the AC conducting equipment in the same way as any other AC equipment. The AC/DC converter DC terminal is separate from generic DC terminal to restrict the connection with the AC side to AC/DC converter and so that no other DC conducting equipment can be connected to the AC side.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:DCBaseTerminal">
+        <xs:sequence>
+          <xs:element name="DCConductingEquipment" type="desk:ACDCConverter" minOccurs="1" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>A DC converter terminal belong to an DC converter.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DCBaseTerminal" type="desk:DCBaseTerminal" />
+  <xs:complexType name="DCBaseTerminal">
+    <xs:annotation>
+      <xs:documentation>An electrical connection point at a piece of DC conducting equipment. DC terminals are connected at one physical DC node that may have multiple DC terminals connected. A DC node is similar to an AC connectivity node. The model requires that DC connections are distinct from AC connections. </xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:ACDCTerminal">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DCBusbar" type="desk:DCBusbar" />
+  <xs:complexType name="DCBusbar">
+    <xs:annotation>
+      <xs:documentation>A busbar within a DC system.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:DCConductingEquipment">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DCConductingEquipment" type="desk:DCConductingEquipment" />
+  <xs:complexType name="DCConductingEquipment">
+    <xs:annotation>
+      <xs:documentation>The parts of the DC power system that are designed to carry current or that are conductively connected through DC terminals.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:Equipment">
+        <xs:sequence>
+          <xs:element name="DCTerminals" type="desk:DCTerminal" minOccurs="0" maxOccurs="unbounded">
+            <xs:annotation>
+              <xs:documentation>A DC conducting equipment has DC terminals.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DCLineSegment" type="desk:DCLineSegment" />
+  <xs:complexType name="DCLineSegment">
+    <xs:annotation>
+      <xs:documentation>A wire or combination of wires not insulated from one another, with consistent electrical characteristics, used to carry direct current between points in the DC region of the power system.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:DCConductingEquipment">
+        <xs:sequence>
+          <xs:element name="length" type="desk:Length" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Segment length for calculating line section capabilities.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DCNode" type="desk:DCNode" />
+  <xs:complexType name="DCNode">
+    <xs:annotation>
+      <xs:documentation>DC nodes are points where terminals of DC conducting equipment are connected together with zero impedance.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:IdentifiedObject">
+        <xs:sequence>
+          <xs:element name="DCTerminals" type="desk:DCBaseTerminal" minOccurs="0" maxOccurs="unbounded">
+            <xs:annotation>
+              <xs:documentation>DC base terminals interconnected with zero impedance at a this DC connectivity node. </xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DCSwitch" type="desk:DCSwitch" />
+  <xs:complexType name="DCSwitch">
+    <xs:annotation>
+      <xs:documentation>A switch within the DC system.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:DCConductingEquipment">
+        <xs:sequence>
+          <xs:element name="normalOpen" type="xs:boolean" minOccurs="0" maxOccurs="1" />
+          <xs:element name="open" type="xs:boolean" minOccurs="0" maxOccurs="1" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DCTerminal" type="desk:DCTerminal" />
+  <xs:complexType name="DCTerminal">
+    <xs:annotation>
+      <xs:documentation>An electrical connection point to generic DC conducting equipment.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:DCBaseTerminal">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PerLengthDCLineParameter" type="desk:PerLengthDCLineParameter" />
+  <xs:complexType name="PerLengthDCLineParameter">
+    <xs:annotation>
+      <xs:documentation>Common type for per-length electrical catalogues describing DC line parameters.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:PerLengthLineParameter">
+        <xs:sequence>
+          <xs:element name="capacitance" type="desk:CapacitancePerLength" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Capacitance per unit of length of the DC line segment; significant for cables only.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="inductance" type="desk:InductancePerLength" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Inductance per unit of length of the DC line segment.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="resistance" type="desk:ResistancePerLength" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Resistance per length of the DC line segment.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="DCLineSegments" type="desk:DCLineSegment" minOccurs="0" maxOccurs="unbounded">
+            <xs:annotation>
+              <xs:documentation>All line segments described by this set of per-length parameters.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="VsConverter" type="desk:VsConverter" />
+  <xs:complexType name="VsConverter">
+    <xs:annotation>
+      <xs:documentation>DC side of the voltage source converter (VSC).</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:ACDCConverter">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:annotation>
+    <xs:documentation>The domain package defines primitive datatypes that are used by classes in other packages. Stereotypes are used to describe the datatypes. The following stereotypes are defined:
+&lt;&lt;enumeration&gt;&gt; A list of permissible constant values.
+&lt;&lt;Primitive&gt;&gt; The most basic data types used to compose all other data types.
+&lt;&lt;CIMDatatype&gt;&gt; A datatype that contains a value attribute, an optional unit of measure and a unit multiplier. The unit and multiplier may be specified as a static variable initialized to the allowed value.
+&lt;&lt;Compound&gt;&gt; A composite of Primitive, enumeration, CIMDatatype or other Compound classes, as long as the Compound classes do not recurse.
+For all datatypes both positive and negative values are allowed unless stated otherwise for a particular datatype. </xs:documentation>
+  </xs:annotation>
+  <xs:element name="ActivePower" type="desk:ActivePower" />
+  <xs:simpleType name="ActivePower">
+    <xs:annotation>
+      <xs:documentation>Product of RMS value of the voltage and the RMS value of the in-phase component of the current.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:float" />
+  </xs:simpleType>
+  <xs:element name="ActivePowerPerCurrentFlow" type="desk:ActivePowerPerCurrentFlow" />
+  <xs:simpleType name="ActivePowerPerCurrentFlow">
+    <xs:annotation>
+      <xs:documentation>Active power variation with current flow.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:float" />
+  </xs:simpleType>
+  <xs:element name="ApparentPower" type="desk:ApparentPower" />
+  <xs:simpleType name="ApparentPower">
+    <xs:annotation>
+      <xs:documentation>Product of the RMS value of the voltage and the RMS value of the current.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:float" />
+  </xs:simpleType>
+  <xs:element name="Boolean" type="desk:Boolean" />
+  <xs:simpleType name="Boolean">
+    <xs:annotation>
+      <xs:documentation>A type with the value space "true" and "false".</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:boolean" />
+  </xs:simpleType>
+  <xs:element name="CapacitancePerLength" type="desk:CapacitancePerLength" />
+  <xs:simpleType name="CapacitancePerLength">
+    <xs:annotation>
+      <xs:documentation>Capacitance per unit of length.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:float" />
+  </xs:simpleType>
+  <xs:element name="DateTime" type="desk:DateTime" />
+  <xs:simpleType name="DateTime">
+    <xs:annotation>
+      <xs:documentation>Date and time as "yyyy-mm-ddThh:mm:ss.sss", which conforms with ISO 8601. UTC time zone is specified as "yyyy-mm-ddThh:mm:ss.sssZ". A local timezone relative UTC is specified as "yyyy-mm-ddThh:mm:ss.sss-hh:mm". The second component (shown here as "ss.sss") could have any number of digits in its fractional part to allow any kind of precision beyond seconds.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:dateTime" />
+  </xs:simpleType>
+  <xs:element name="DateTimeInterval" type="desk:DateTimeInterval" />
+  <xs:complexType name="DateTimeInterval">
+    <xs:sequence />
+  </xs:complexType>
+  <xs:element name="Float" type="desk:Float" />
+  <xs:simpleType name="Float">
+    <xs:annotation>
+      <xs:documentation>A floating point number. The range is unspecified and not limited.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:float" />
+  </xs:simpleType>
+  <xs:element name="InductancePerLength" type="desk:InductancePerLength" />
+  <xs:simpleType name="InductancePerLength">
+    <xs:annotation>
+      <xs:documentation>Inductance per unit of length.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:float" />
+  </xs:simpleType>
+  <xs:element name="Integer" type="desk:Integer" />
+  <xs:simpleType name="Integer">
+    <xs:annotation>
+      <xs:documentation>An integer number. The range is unspecified and not limited.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:integer" />
+  </xs:simpleType>
+  <xs:element name="Length" type="desk:Length" />
+  <xs:simpleType name="Length">
+    <xs:annotation>
+      <xs:documentation>Unit of length. It shall be a positive value or zero.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:float" />
+  </xs:simpleType>
+  <xs:element name="Minutes" type="desk:Minutes" />
+  <xs:simpleType name="Minutes">
+    <xs:restriction base="xs:float" />
+  </xs:simpleType>
+  <xs:element name="ReactancePerLength" type="desk:ReactancePerLength" />
+  <xs:simpleType name="ReactancePerLength">
+    <xs:annotation>
+      <xs:documentation>Reactance (imaginary part of impedance) per unit of length, at rated frequency.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:float" />
+  </xs:simpleType>
+  <xs:element name="ReactivePower" type="desk:ReactivePower" />
+  <xs:simpleType name="ReactivePower">
+    <xs:annotation>
+      <xs:documentation>Product of RMS value of the voltage and the RMS value of the quadrature component of the current.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:float" />
+  </xs:simpleType>
+  <xs:element name="RealEnergy" type="desk:RealEnergy" />
+  <xs:simpleType name="RealEnergy">
+    <xs:annotation>
+      <xs:documentation>Real electrical energy.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:float" />
+  </xs:simpleType>
+  <xs:element name="Resistance" type="desk:Resistance" />
+  <xs:simpleType name="Resistance">
+    <xs:annotation>
+      <xs:documentation>Resistance (real part of impedance).</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:float" />
+  </xs:simpleType>
+  <xs:element name="ResistancePerLength" type="desk:ResistancePerLength" />
+  <xs:simpleType name="ResistancePerLength">
+    <xs:annotation>
+      <xs:documentation>Resistance (real part of impedance) per unit of length.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:float" />
+  </xs:simpleType>
+  <xs:element name="Seconds" type="desk:Seconds" />
+  <xs:simpleType name="Seconds">
+    <xs:annotation>
+      <xs:documentation>Time, in seconds.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:float" />
+  </xs:simpleType>
+  <xs:element name="String" type="desk:String" />
+  <xs:simpleType name="String">
+    <xs:annotation>
+      <xs:documentation>A string consisting of a sequence of characters. The character encoding is UTF-8. The string length is unspecified and unlimited.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string" />
+  </xs:simpleType>
+  <xs:simpleType name="UnitMultiplier">
+    <xs:restriction base="xs:string" />
+  </xs:simpleType>
+  <xs:simpleType name="UnitSymbol">
+    <xs:restriction base="xs:string" />
+  </xs:simpleType>
+  <xs:element name="Voltage" type="desk:Voltage" />
+  <xs:simpleType name="Voltage">
+    <xs:annotation>
+      <xs:documentation>Electrical voltage, can be both AC and DC.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:float" />
+  </xs:simpleType>
+  <xs:annotation>
+    <xs:documentation>This package contains packages that have information for Unit Commitment and Economic Dispatch of hydro and thermal generating units, Load Forecasting, Automatic Generation Control, and unit modeling for Training Simulation.</xs:documentation>
+  </xs:annotation>
+  <xs:annotation>
+    <xs:documentation>Contains entities that describe dynamic measurement data exchanged between applications.</xs:documentation>
+  </xs:annotation>
+  <xs:element name="Analog" type="desk:Analog" />
+  <xs:complexType name="Analog">
+    <xs:annotation>
+      <xs:documentation>Analog represents an analog Measurement.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:Measurement">
+        <xs:sequence>
+          <xs:element name="AnalogValues" type="desk:AnalogValue" minOccurs="0" maxOccurs="unbounded">
+            <xs:annotation>
+              <xs:documentation>The values connected to this measurement.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="AnalogControl" type="desk:AnalogControl" />
+  <xs:complexType name="AnalogControl">
+    <xs:annotation>
+      <xs:documentation>An analog control used for supervisory control.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:Control">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="AnalogValue" type="desk:AnalogValue" />
+  <xs:complexType name="AnalogValue">
+    <xs:annotation>
+      <xs:documentation>AnalogValue represents an analog MeasurementValue.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:MeasurementValue">
+        <xs:sequence>
+          <xs:element name="value" type="desk:Float" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>The value to supervise.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="Command" type="desk:Command" />
+  <xs:complexType name="Command">
+    <xs:annotation>
+      <xs:documentation>A Command is a discrete control used for supervisory control.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:Control">
+        <xs:sequence>
+          <xs:element name="value" type="desk:Integer" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>The value representing the actuator output.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="Control" type="desk:Control" />
+  <xs:complexType name="Control">
+    <xs:annotation>
+      <xs:documentation>Control is used for supervisory/device control. It represents control outputs that are used to change the state in a process, e.g. close or open breaker, a set point value or a raise lower command.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:IOPoint">
+        <xs:sequence>
+          <xs:element name="controlType" type="desk:String" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Specifies the type of Control. For example, this specifies if the Control represents BreakerOpen, BreakerClose, GeneratorVoltageSetPoint, GeneratorRaise, GeneratorLower, etc.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="timeStamp" type="desk:DateTime" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>The last time a control output was sent.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="Discrete" type="desk:Discrete" />
+  <xs:complexType name="Discrete">
+    <xs:annotation>
+      <xs:documentation>Discrete represents a discrete Measurement, i.e. a Measurement representing discrete values, e.g. a Breaker position.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:Measurement">
+        <xs:sequence>
+          <xs:element name="DiscreteValues" type="desk:DiscreteValue" minOccurs="0" maxOccurs="unbounded">
+            <xs:annotation>
+              <xs:documentation>The values connected to this measurement.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DiscreteValue" type="desk:DiscreteValue" />
+  <xs:complexType name="DiscreteValue">
+    <xs:annotation>
+      <xs:documentation>DiscreteValue represents a discrete MeasurementValue.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:MeasurementValue">
+        <xs:sequence>
+          <xs:element name="value" type="desk:Integer" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>The value to supervise.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="IOPoint" type="desk:IOPoint" />
+  <xs:complexType name="IOPoint">
+    <xs:annotation>
+      <xs:documentation>The class describe a measurement or control value. The purpose is to enable having attributes and associations common for measurement and control.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:IdentifiedObject">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="Measurement" type="desk:Measurement" />
+  <xs:complexType name="Measurement">
+    <xs:annotation>
+      <xs:documentation>A Measurement represents any measured, calculated or non-measured non-calculated quantity. Any piece of equipment may contain Measurements, e.g. a substation may have temperature measurements and door open indications, a transformer may have oil temperature and tank pressure measurements, a bay may contain a number of power flow measurements and a Breaker may contain a switch status measurement. 
+The PSR - Measurement association is intended to capture this use of Measurement and is included in the naming hierarchy based on EquipmentContainer. The naming hierarchy typically has Measurements as leaves, e.g. Substation-VoltageLevel-Bay-Switch-Measurement.
+Some Measurements represent quantities related to a particular sensor location in the network, e.g. a voltage transformer (VT) or potential transformer (PT) at a busbar or a current transformer (CT) at the bar between a breaker and an isolator. The sensing position is not captured in the PSR - Measurement association. Instead it is captured by the Measurement - Terminal association that is used to define the sensing location in the network topology. The location is defined by the connection of the Terminal to ConductingEquipment. 
+If both a Terminal and PSR are associated, and the PSR is of type ConductingEquipment, the associated Terminal should belong to that ConductingEquipment instance.
+When the sensor location is needed both Measurement-PSR and Measurement-Terminal are used. The Measurement-Terminal association is never used alone.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:IdentifiedObject">
+        <xs:sequence>
+          <xs:element name="measurementType" type="desk:String" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Specifies the type of measurement.  For example, this specifies if the measurement represents an indoor temperature, outdoor temperature, bus voltage, line flow, etc.
+When the measurementType is set to "Specialization", the type of Measurement is defined in more detail by the specialized class which inherits from Measurement.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="Terminal" type="desk:ACDCTerminal" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>One or more measurements may be associated with a terminal in the network.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="MeasurementValue" type="desk:MeasurementValue" />
+  <xs:complexType name="MeasurementValue">
+    <xs:annotation>
+      <xs:documentation>The current state for a measurement. A state value is an instance of a measurement from a specific source. Measurements can be associated with many state values, each representing a different source for the measurement.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:IOPoint">
+        <xs:sequence>
+          <xs:element name="timeStamp" type="desk:DateTime" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>The time when the value was last updated.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetPoint" type="desk:SetPoint" />
+  <xs:complexType name="SetPoint">
+    <xs:annotation>
+      <xs:documentation>An analog control that issues a set point value.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:AnalogControl">
+        <xs:sequence>
+          <xs:element name="value" type="desk:Float" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>The value representing the actuator output.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ACDCSoftOpenPoint" type="desk:ACDCSoftOpenPoint" />
+  <xs:complexType name="ACDCSoftOpenPoint">
+    <xs:complexContent>
+      <xs:extension base="desk:VsConverter">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DCConnector" type="desk:DCConnector" />
+  <xs:complexType name="DCConnector">
+    <xs:annotation>
+      <xs:documentation>'Connector' Class for DC</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:DCConductingEquipment">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DCDCSoftOpenPoint" type="desk:DCDCSoftOpenPoint" />
+  <xs:complexType name="DCDCSoftOpenPoint">
+    <xs:complexContent>
+      <xs:extension base="desk:DCConductingEquipment">
+        <xs:sequence>
+          <xs:element name="capacity" type="desk:ActivePower" minOccurs="0" maxOccurs="1" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DCEnergyConnection" type="desk:DCEnergyConnection" />
+  <xs:complexType name="DCEnergyConnection">
+    <xs:annotation>
+      <xs:documentation>'Energy Connection' Class for DC</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:DCConductingEquipment">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DCEnergyConsumer" type="desk:DCEnergyConsumer" />
+  <xs:complexType name="DCEnergyConsumer">
+    <xs:annotation>
+      <xs:documentation>'EnergyConsumer' Class for DC</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:DCEnergyConnection">
+        <xs:sequence>
+          <xs:element name="pfixed" type="desk:ActivePower" minOccurs="0" maxOccurs="1" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DCJunction" type="desk:DCJunction" />
+  <xs:complexType name="DCJunction">
+    <xs:annotation>
+      <xs:documentation>'Junction' Class for DC</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:DCConnector">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DCPowerElectronicsConnection" type="desk:DCPowerElectronicsConnection" />
+  <xs:complexType name="DCPowerElectronicsConnection">
+    <xs:annotation>
+      <xs:documentation>'PowerElectronicsConnection' Class for DC</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:DCRegulatingCondEq">
+        <xs:sequence>
+          <xs:element name="PowerElectronicsUnit" type="desk:PowerElectronicsUnit" minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DCRegulatingCondEq" type="desk:DCRegulatingCondEq" />
+  <xs:complexType name="DCRegulatingCondEq">
+    <xs:annotation>
+      <xs:documentation>'RegulatingCondEq' Class for DC</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:DCEnergyConnection">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:annotation>
+    <xs:documentation>An extension to the Core and Topology package that models information on the electrical characteristics of Transmission and Distribution networks. This package is used by network applications such as State Estimation, Load Flow and Optimal Power Flow.  </xs:documentation>
+  </xs:annotation>
+  <xs:element name="PerLengthLineParameter" type="desk:PerLengthLineParameter" />
+  <xs:complexType name="PerLengthLineParameter">
+    <xs:annotation>
+      <xs:documentation>Common type for per-length electrical catalogues describing line parameters.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:IdentifiedObject">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:annotation>
+    <xs:documentation>The production package is responsible for classes which describe various kinds of generators. These classes also provide production costing information which is used to economically allocate demand among committed units and calculate reserve quantities.</xs:documentation>
+  </xs:annotation>
+  <xs:element name="BatteryUnit" type="desk:BatteryUnit" />
+  <xs:complexType name="BatteryUnit">
+    <xs:annotation>
+      <xs:documentation>An electrochemical energy storage device.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:PowerElectronicsUnit">
+        <xs:sequence>
+          <xs:element name="ratedE" type="desk:RealEnergy" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Full energy storage capacity of the battery. The attribute shall be a positive value.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PowerElectronicsUnit" type="desk:PowerElectronicsUnit" />
+  <xs:complexType name="PowerElectronicsUnit">
+    <xs:annotation>
+      <xs:documentation>A generating unit or battery or aggregation that connects to the AC network using power electronics rather than rotating machines.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="desk:Equipment">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="TimeSchedule_child" type="desk:TimeSchedule_child" />
+  <xs:complexType name="TimeSchedule_child">
+    <xs:complexContent>
+      <xs:extension base="TimeSchedule">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+</xs:schema>
